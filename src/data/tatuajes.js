@@ -1,7 +1,8 @@
 // Nombre, fecha y precio los define Lukas en /tatuajes/ (página de captura).
 // Mientras estén vacíos, la sección muestra solo el número y la zona.
 // fecha: 'Julio 2026' · precio: '$3,000 MXN'
-const foto = (file) => `/tatuajes/fotos/${file}.jpg`;
+// hd: 2400 x 3200 para la ficha ampliada · mini: 900 x 1200 para la cuadrícula
+const foto = (file) => ({ hd: `/tatuajes/hd/${file}.jpg`, mini: `/tatuajes/mini/${file}.jpg` });
 
 const pieza = (id, zona, fotos = [id]) => ({
   id,
@@ -31,4 +32,8 @@ export const tatuajes = [
   pieza('16', 'espalda'),
   pieza('17', 'costado'),
   pieza('18', 'antebrazo'),
+  pieza('19', 'antebrazo'),
+  pieza('20', 'pecho'),
+  pieza('21', 'mano', ['21', '21-b']),
+  pieza('22', 'brazo', ['22', '22-b']),
 ];

@@ -908,6 +908,16 @@ dd {
   gap: 14px;
 }
 
+.tattoo-photos a {
+  cursor: zoom-in;
+}
+
+.tattoo-photos img {
+  height: auto;
+  max-height: 82vh;
+  object-fit: contain;
+}
+
 @media (max-width: 640px) {
   .tattoo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
