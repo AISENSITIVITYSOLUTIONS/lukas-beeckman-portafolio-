@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { ArrowLeft, ArrowRight, AtSign, Mail, Phone, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { artworks, curatorialGroups } from './data/artworks';
+import { Tattoos } from './Tattoos';
 import './styles.css';
 
 const USD_RATE = 18.5;
@@ -15,7 +16,7 @@ const languages = [
 
 const ui = {
   es: {
-    nav: ['Recorrido', 'Series', 'Obra', 'Archivo', 'Sobre', 'Contacto'],
+    nav: ['Recorrido', 'Series', 'Obra', 'Tatuajes', 'Archivo', 'Sobre', 'Contacto'],
     ariaNav: 'Navegación principal',
     all: 'Todas',
     heroEyebrow: 'Portafolio visual / catálogo de obra 2021-2026',
@@ -46,7 +47,7 @@ const ui = {
     next: 'Siguiente',
   },
   en: {
-    nav: ['Walkthrough', 'Series', 'Works', 'Archive', 'About', 'Contact'],
+    nav: ['Walkthrough', 'Series', 'Works', 'Tattoos', 'Archive', 'About', 'Contact'],
     ariaNav: 'Primary navigation',
     all: 'All',
     heroEyebrow: 'Visual portfolio / catalogue of works 2021-2026',
@@ -77,7 +78,7 @@ const ui = {
     next: 'Next',
   },
   fr: {
-    nav: ['Parcours', 'Séries', 'Œuvres', 'Archive', 'À propos', 'Contact'],
+    nav: ['Parcours', 'Séries', 'Œuvres', 'Tatouages', 'Archive', 'À propos', 'Contact'],
     ariaNav: 'Navigation principale',
     all: 'Toutes',
     heroEyebrow: 'Portfolio visuel / catalogue des œuvres 2021-2026',
@@ -358,9 +359,10 @@ function Navigation({ lang, setLang }) {
           <a href="#recorrido">{t.nav[0]}</a>
           <a href="#series">{t.nav[1]}</a>
           <a href="#obra">{t.nav[2]}</a>
-          <a href="#archivo">{t.nav[3]}</a>
-          <a href="#sobre">{t.nav[4]}</a>
-          <a href="#contacto">{t.nav[5]}</a>
+          <a href="#tatuajes">{t.nav[3]}</a>
+          <a href="#archivo">{t.nav[4]}</a>
+          <a href="#sobre">{t.nav[5]}</a>
+          <a href="#contacto">{t.nav[6]}</a>
         </nav>
         <div className="language-switcher" aria-label="Language selector">
           {languages.map((language) => (
@@ -674,6 +676,7 @@ function App() {
         <VisualWalk onOpen={setSelected} lang={lang} works={localizedWorks} />
         <Series lang={lang} />
         <FeaturedWorks filtered={filtered} activeTag={activeTag} setActiveTag={setActiveTag} onOpen={setSelected} lang={lang} />
+        <Tattoos lang={lang} formatPrice={formatPrice} translateDate={translateDate} />
         <Archive onOpen={setSelected} lang={lang} works={localizedWorks} />
         <About lang={lang} />
         <Contact lang={lang} />

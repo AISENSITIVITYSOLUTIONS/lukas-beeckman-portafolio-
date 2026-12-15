@@ -842,3 +842,83 @@ dd {
     min-height: auto;
   }
 }
+
+/* Tatuajes */
+#tatuajes,
+#obra,
+#archivo {
+  scroll-margin-top: 70px;
+}
+
+.tattoo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
+}
+
+.tattoo-card {
+  padding: 0;
+  background: transparent;
+  text-align: left;
+}
+
+.tattoo-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid rgba(244, 239, 229, 0.08);
+  border-radius: 8px;
+  transition: filter 0.25s ease, border-color 0.25s ease;
+}
+
+.tattoo-card:hover img {
+  border-color: rgba(244, 239, 229, 0.34);
+  filter: brightness(1.08);
+}
+
+.tattoo-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.tattoo-card small,
+.tattoo-title {
+  display: block;
+}
+
+.tattoo-title {
+  padding-top: 10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+}
+
+.tattoo-card small {
+  color: var(--soft-ink);
+  font-size: 0.82rem;
+}
+
+.tattoo-card .tattoo-price {
+  margin-top: 4px;
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.tattoo-photos {
+  gap: 14px;
+}
+
+@media (max-width: 640px) {
+  .tattoo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+}
+
+@media (max-width: 640px) {
+  #tatuajes,
+  #obra,
+  #archivo {
+    scroll-margin-top: 150px;
+  }
+}

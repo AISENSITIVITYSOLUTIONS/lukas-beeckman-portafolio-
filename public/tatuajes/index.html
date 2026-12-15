@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tatuajes de Lukas Beeckman</title>
+<meta name="claude:search" content="Página de captura para un portafolio de tatuajes: 18 piezas con foto y campos de nombre, fecha y precio. El avance se conserva en el dispositivo y la lista se copia o se envía por WhatsApp. Fondo negro, fotos grandes. Ficha de catálogo, formulario de precios.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#050505;--ink:#f4efe5;--soft:#b9b1a5;--line:#f4efe538}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+main,header,.bar div{max-width:1240px;margin:auto;padding-inline:16px}
+header{padding-block:32px 24px}
+h1{margin:0 0 10px;font:600 clamp(38px,7vw,52px)/1.05 'Cormorant Garamond',Georgia,serif}
+header p{margin:0;max-width:60ch;color:var(--soft)}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:36px 24px;padding-bottom:150px}
+.fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:8px}
+.fotos img{flex:0 0 100%;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;scroll-snap-align:start;display:block}
+h2{display:flex;justify-content:space-between;align-items:baseline;margin:12px 0 8px;font:600 24px/1.2 'Cormorant Garamond',Georgia,serif}
+h2 small{font:400 14px Inter,system-ui,sans-serif;color:var(--soft)}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;margin-bottom:10px;font-size:14px;color:var(--soft)}
+input{display:block;width:100%;height:46px;margin-top:4px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:#151412;color:var(--ink);font:inherit;font-size:16px}
+input::placeholder{color:#8a8378}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bar{position:fixed;inset:auto 0 0;background:#151412;border-top:1px solid var(--line)}
+.bar div{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-block:12px}
+.bar p{flex:1 1 100%;margin:0;font-size:14px}
+.bar a,.bar button{flex:0 1 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.bar a{background:var(--ink);color:#080807}
+@media(min-width:700px){.bar p{flex:1 1 0}}
+#texto{width:100%;height:130px;background:#050505;color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px;font:14px/1.5 Inter,sans-serif}
+</style>
+</head>
+<body>
+<header>
+<h1>Tatuajes de Lukas Beeckman</h1>
+<p>Escribe el nombre, la fecha y el precio de cada pieza. Tu avance se conserva en este dispositivo. Al terminar, envía la lista por WhatsApp: hasta entonces nadie más la ve.</p>
+</header>
+<main id="lista"></main>
+<div class="bar"><div>
+<p id="avance" role="status"></p>
+<button type="button" id="copiar">Copiar lista</button>
+<a id="enviar" target="_blank" rel="noopener" href="https://wa.me/">Enviar por WhatsApp</a>
+<textarea id="texto" readonly hidden aria-label="Lista para copiar"></textarea>
+</div></div>
+<script>
+{
+const CLAVE='lukas-tatuajes-v1';
+const zonas=['Costado','Espalda','Antebrazo','Costado','Espalda','Espalda','Espalda','Brazo','Pierna','Mano','Brazo','Brazo','Brazo','Hombro y brazo','Abdomen','Espalda','Costado','Antebrazo'];
+const dobles=['02','07'];
+const piezas=zonas.map((zona,i)=>({id:String(i+1).padStart(2,'0'),zona}));
+const $=id=>document.getElementById(id);
+let datos={},guarda=true;
+try{datos=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
+$('lista').innerHTML=piezas.map(({id,zona})=>`<article>
+<div class="fotos"${dobles.includes(id)?` tabindex="0" role="group" aria-label="Dos fotos del tatuaje ${id}"`:''}>${[id,...(dobles.includes(id)?[id+'-b']:[])].map(f=>`<img src="fotos/${f}.jpg" alt="Tatuaje ${id}, ${zona.toLowerCase()}" width="1200" height="1600" loading="lazy">`).join('')}</div>
+<h2>Tatuaje ${id}<small>${zona}${dobles.includes(id)?' · 2 fotos, desliza':''}</small></h2>
+<label>Nombre<input id="nombre-${id}" data-p="${id}" data-c="nombre" autocomplete="off" maxlength="80"></label>
+<div class="par"><label>Fecha<input id="fecha-${id}" data-p="${id}" data-c="fecha" placeholder="Julio 2026" autocomplete="off" maxlength="30"></label>
+<label>Precio (MXN)<input id="precio-${id}" data-p="${id}" data-c="precio" inputmode="numeric" placeholder="3,000" autocomplete="off" maxlength="12"></label></div>
+</article>`).join('');
+const campos=[...document.querySelectorAll('[data-p]')];
+const valor=(id,c)=>String(datos[id]?.[c]||'').trim();
+const precio=id=>{const n=valor(id,'precio').replace(/\.\d{1,2}$/,'').replace(/\D/g,'');return n?'$'+Number(n).toLocaleString('es-MX')+' MXN':''};
+const lista=()=>'Tatuajes de Lukas Beeckman\n\n'+piezas.map(({id})=>`${id}. ${valor(id,'nombre')||'(sin nombre)'} | ${valor(id,'fecha')||'(sin fecha)'} | ${precio(id)||'(sin precio)'}`).join('\n');
+const pinta=()=>{
+const n=piezas.filter(({id})=>valor(id,'nombre')&&valor(id,'fecha')&&precio(id)).length;
+$('avance').textContent=`${n} de ${piezas.length} completos`+(guarda?'':'. Este navegador no conserva el avance: envía la lista antes de cerrar.');
+$('enviar').href='https://wa.me/?text='+encodeURIComponent(lista());
+if(!$('texto').hidden)$('texto').value=lista();
+};
+campos.forEach(c=>{
+c.value=datos[c.dataset.p]?.[c.dataset.c]||'';
+c.addEventListener('input',()=>{
+(datos[c.dataset.p]??={})[c.dataset.c]=c.value;
+try{localStorage.setItem(CLAVE,JSON.stringify(datos));guarda=true}catch{guarda=false}
+pinta();
+});
+});
+$('copiar').addEventListener('click',async()=>{
+try{await navigator.clipboard.writeText(lista());$('copiar').textContent='Lista copiada';setTimeout(()=>$('copiar').textContent='Copiar lista',2000)}
+catch{$('texto').hidden=false;$('texto').value=lista();$('texto').select()}
+});
+pinta();
+}
+</script>
+</body>
+</html>

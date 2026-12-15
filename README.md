@@ -23,3 +23,5 @@ La carpeta `dist/` contiene la versión lista para publicar en hosting estático
 - `public/artworks/`: láminas visuales y páginas renderizadas del catálogo.
 - `src/main.jsx`: componentes de hero, galería, filtros, recorrido visual, archivo, contacto y ficha ampliada.
 - `src/styles.css`: sistema visual, responsive y efectos 3D sutiles.
+- `src/Tattoos.jsx` y `src/data/tatuajes.js`: sección de tatuajes (18 piezas, 20 fotografías).
+- `public/tatuajes/`: página `/tatuajes/` donde Lukas captura nombre, fecha y precio. No usa base de datos: el avance queda en su dispositivo y la lista se envía por WhatsApp; después se transcribe a `src/data/tatuajes.js`.
