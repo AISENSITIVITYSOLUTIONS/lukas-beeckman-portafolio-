@@ -14,7 +14,8 @@ const text = {
     close: 'Cerrar',
     previous: 'Anterior',
     next: 'Siguiente',
-    zones: { costado: 'Costado', espalda: 'Espalda', antebrazo: 'Antebrazo', brazo: 'Brazo', pierna: 'Pierna', mano: 'Mano', hombro: 'Hombro y brazo', abdomen: 'Abdomen' },
+    zones: { costado: 'Costado', espalda: 'Espalda', antebrazo: 'Antebrazo', brazo: 'Brazo', pierna: 'Pierna', mano: 'Mano', hombro: 'Hombro y brazo', abdomen: 'Abdomen', pecho: 'Pecho' },
+    full: 'Ver en alta resolución',
   },
   en: {
     eyebrow: 'Tattoos',
@@ -27,7 +28,8 @@ const text = {
     close: 'Close',
     previous: 'Previous',
     next: 'Next',
-    zones: { costado: 'Side', espalda: 'Back', antebrazo: 'Forearm', brazo: 'Arm', pierna: 'Leg', mano: 'Hand', hombro: 'Shoulder and arm', abdomen: 'Abdomen' },
+    zones: { costado: 'Side', espalda: 'Back', antebrazo: 'Forearm', brazo: 'Arm', pierna: 'Leg', mano: 'Hand', hombro: 'Shoulder and arm', abdomen: 'Abdomen', pecho: 'Chest' },
+    full: 'View in high resolution',
   },
   fr: {
     eyebrow: 'Tatouages',
@@ -40,7 +42,8 @@ const text = {
     close: 'Fermer',
     previous: 'Précédent',
     next: 'Suivant',
-    zones: { costado: 'Flanc', espalda: 'Dos', antebrazo: 'Avant-bras', brazo: 'Bras', pierna: 'Jambe', mano: 'Main', hombro: 'Épaule et bras', abdomen: 'Abdomen' },
+    zones: { costado: 'Flanc', espalda: 'Dos', antebrazo: 'Avant-bras', brazo: 'Bras', pierna: 'Jambe', mano: 'Main', hombro: 'Épaule et bras', abdomen: 'Abdomen', pecho: 'Poitrine' },
+    full: 'Voir en haute résolution',
   },
 };
 
@@ -80,7 +83,7 @@ export function Tattoos({ lang, formatPrice, translateDate }) {
       <div className="tattoo-grid">
         {items.map((item, position) => (
           <button key={item.id} className="tattoo-card" onClick={() => setIndex(position)} aria-label={`${t.open}: ${item.title}, ${item.zone}`}>
-            <img src={item.fotos[0]} alt="" width="1200" height="1600" loading="lazy" />
+            <img src={item.fotos[0].mini} alt="" width="900" height="1200" loading="lazy" />
             <span className="tattoo-title">{item.title}</span>
             <small>{[item.zone, item.date].filter(Boolean).join(' · ')}</small>
             {item.price && <small className="tattoo-price">{item.price}</small>}
@@ -93,7 +96,11 @@ export function Tattoos({ lang, formatPrice, translateDate }) {
           <div className="modal">
             <button className="close" onClick={() => setIndex(null)} aria-label={t.close} autoFocus><X size={20} /></button>
             <div className="modal-art tattoo-photos">
-              {selected.fotos.map((src) => <img key={src} src={src} alt={`${selected.title}, ${selected.zone}`} />)}
+              {selected.fotos.map(({ hd, mini }) => (
+                <a key={hd} href={hd} target="_blank" rel="noreferrer" title={t.full}>
+                  <img src={hd} srcSet={`${mini} 900w, ${hd} 2400w`} sizes="(max-width: 980px) 100vw, 62vh" width="2400" height="3200" alt={`${selected.title}, ${selected.zone}`} />
+                </a>
+              ))}
             </div>
             <aside className="modal-info">
               <p className="eyebrow">{t.eyebrow}</p>

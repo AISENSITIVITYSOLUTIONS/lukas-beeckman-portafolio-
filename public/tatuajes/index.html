@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tatuajes de Lukas Beeckman</title>
-<meta name="claude:search" content="Página de captura para un portafolio de tatuajes: 18 piezas con foto y campos de nombre, fecha y precio. El avance se conserva en el dispositivo y la lista se copia o se envía por WhatsApp. Fondo negro, fotos grandes. Ficha de catálogo, formulario de precios.">
+<meta name="claude:search" content="Página de captura para un portafolio de tatuajes: 22 piezas con foto y campos de nombre, fecha y precio. El avance se conserva en el dispositivo y la lista se copia o se envía por WhatsApp. Fondo negro, fotos grandes. Ficha de catálogo, formulario de precios.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap">
 <style>
@@ -49,14 +49,14 @@ input::placeholder{color:#8a8378}
 <script>
 {
 const CLAVE='lukas-tatuajes-v1';
-const zonas=['Costado','Espalda','Antebrazo','Costado','Espalda','Espalda','Espalda','Brazo','Pierna','Mano','Brazo','Brazo','Brazo','Hombro y brazo','Abdomen','Espalda','Costado','Antebrazo'];
-const dobles=['02','07'];
+const zonas=['Costado','Espalda','Antebrazo','Costado','Espalda','Espalda','Espalda','Brazo','Pierna','Mano','Brazo','Brazo','Brazo','Hombro y brazo','Abdomen','Espalda','Costado','Antebrazo','Antebrazo','Pecho','Mano','Brazo'];
+const dobles=['02','07','21','22'];
 const piezas=zonas.map((zona,i)=>({id:String(i+1).padStart(2,'0'),zona}));
 const $=id=>document.getElementById(id);
 let datos={},guarda=true;
 try{datos=JSON.parse(localStorage.getItem(CLAVE))||{}}catch{}
 $('lista').innerHTML=piezas.map(({id,zona})=>`<article>
-<div class="fotos"${dobles.includes(id)?` tabindex="0" role="group" aria-label="Dos fotos del tatuaje ${id}"`:''}>${[id,...(dobles.includes(id)?[id+'-b']:[])].map(f=>`<img src="fotos/${f}.jpg" alt="Tatuaje ${id}, ${zona.toLowerCase()}" width="1200" height="1600" loading="lazy">`).join('')}</div>
+<div class="fotos"${dobles.includes(id)?` tabindex="0" role="group" aria-label="Dos fotos del tatuaje ${id}"`:''}>${[id,...(dobles.includes(id)?[id+'-b']:[])].map(f=>`<img src="mini/${f}.jpg" alt="Tatuaje ${id}, ${zona.toLowerCase()}" width="900" height="1200" loading="lazy">`).join('')}</div>
 <h2>Tatuaje ${id}<small>${zona}${dobles.includes(id)?' · 2 fotos, desliza':''}</small></h2>
 <label>Nombre<input id="nombre-${id}" data-p="${id}" data-c="nombre" autocomplete="off" maxlength="80"></label>
 <div class="par"><label>Fecha<input id="fecha-${id}" data-p="${id}" data-c="fecha" placeholder="Julio 2026" autocomplete="off" maxlength="30"></label>
