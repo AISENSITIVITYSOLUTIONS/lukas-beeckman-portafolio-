@@ -1,0 +1,176 @@
+@import '@fontsource-variable/bodoni-moda/standard.css';
+@import '@fontsource-variable/bodoni-moda/standard-italic.css';
+@import '@fontsource-variable/instrument-sans/wght.css';
+
+:root {
+  --noche: #0f0d0c;
+  --hueso: #f1eeea;
+  --muro: #dfe1de;
+  --muro-luz: #eceeeb;
+  --tinta: #1a1715;
+  --tenue: #55524d;
+  --linea: rgb(26 23 21 / .2);
+  --carmin: #97182a;
+  --carmin-hondo: #75101e;
+  --titulo: 'Bodoni Moda Variable', 'Bodoni 72', Didot, serif;
+  --texto: 'Instrument Sans Variable', system-ui, sans-serif;
+  --margen: clamp(1.15rem, 5vw, 5.5rem);
+  --curva: cubic-bezier(.2, .7, .2, 1);
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 1rem/1.6 var(--texto); color: var(--tinta); background: var(--noche); overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 400; line-height: 1.05; text-wrap: balance; letter-spacing: -.015em; }
+h2 { font-size: clamp(2.3rem, 5.2vw, 4.6rem); }
+:focus-visible { outline: 2px solid var(--carmin); outline-offset: 4px; }
+.portada :focus-visible, .tatuajes :focus-visible, footer :focus-visible, .artista :focus-visible { outline-color: var(--hueso); }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: .7rem 1.6rem; background: var(--carmin); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .2s var(--curva); }
+.boton:hover { background: var(--carmin-hondo); }
+.boton-claro { background: var(--hueso); color: var(--tinta); }
+.boton-claro:hover { background: #fff; }
+.enlace { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; font-size: .94rem; }
+
+/* Portada */
+.portada { position: relative; display: grid; align-items: end; min-height: max(38rem, 100svh); padding: 0 var(--margen); color: var(--hueso); overflow: hidden; isolation: isolate; }
+.barra { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem var(--margen); }
+.barra div { display: flex; gap: clamp(1rem, 2.4vw, 2.2rem); }
+.barra a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; font-size: .95rem; text-shadow: 0 0 12px rgb(0 0 0 / .7); }
+.barra a:hover { text-decoration: underline; }
+.barra .firma, footer .firma { font: 400 1.35rem/1 var(--titulo); white-space: nowrap; }
+.portada-obra { position: absolute; z-index: -1; inset: 0 0 0 auto; width: min(64vw, 100svh); -webkit-mask: linear-gradient(90deg, transparent, #000 34%); mask: linear-gradient(90deg, transparent, #000 34%); }
+.portada-obra::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(0 0 0 / .6), transparent 16%, transparent 86%, rgb(0 0 0 / .65)); }
+.portada-obra img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transform-origin: 40% 35%; animation: acercar 14s var(--curva) both; }
+@keyframes acercar { from { transform: scale(1.09); } }
+.portada-texto { max-width: 41rem; padding: 7rem 0 clamp(3rem, 11vh, 7rem); }
+h1 { font-size: clamp(3rem, 6.6vw, 6.4rem); line-height: .98; }
+h1 em { font-style: italic; }
+.portada-texto p { max-width: 27rem; margin: 1.5rem 0 1.9rem; font-size: 1.15rem; }
+.pie-obra { position: absolute; right: var(--margen); bottom: 1.1rem; font-size: .88rem; text-decoration: none; text-shadow: 0 0 10px #000; }
+
+/* Sala */
+.coleccion { padding: clamp(4.5rem, 10vw, 9rem) var(--margen); background: var(--muro); overflow: clip; }
+.entrada { display: grid; grid-template-columns: 7fr 5fr; gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.entrada p { max-width: 34rem; font-size: 1.08rem; }
+.filtros { display: grid; grid-template-columns: repeat(4, 1fr); margin: clamp(2.5rem, 5vw, 4rem) 0 clamp(3.5rem, 7vw, 6.5rem); border-top: 1px solid var(--linea); }
+.filtros button { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 1rem 1rem 1rem 0; border-top: 3px solid transparent; margin-top: -2px; }
+.filtros strong { display: block; font: 500 1.4rem/1.2 var(--titulo); }
+.filtros span { font-size: .9rem; color: var(--tenue); }
+.filtros button:hover strong { color: var(--carmin); }
+.filtros [aria-pressed=true] { border-color: var(--carmin); }
+
+.sala { isolation: isolate; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(4.5rem, 8vw, 8rem) clamp(2.5rem, 5vw, 5.5rem); }
+.obra { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(12.5rem, 1fr); gap: clamp(1.4rem, 2.4vw, 2.6rem); align-items: center; scroll-margin: 12vh; }
+.obra-grande { grid-column: 1 / -1; grid-template-columns: minmax(0, 7fr) minmax(17rem, 4fr); gap: clamp(2rem, 6vw, 6.5rem); }
+.lienzo { position: relative; display: grid; justify-items: center; cursor: zoom-in; }
+.lienzo::before { content: ''; position: absolute; z-index: -1; inset: -20% -18%; background: radial-gradient(closest-side, #fbfbf8 35%, transparent); transition: opacity 1.1s var(--curva); pointer-events: none; }
+.lienzo img { position: relative; width: auto; max-height: 31rem; box-shadow: 0 1px 2px rgb(20 16 12 / .35), 0 10px 14px -6px rgb(20 16 12 / .35), 0 34px 44px -18px rgb(20 16 12 / .42); transition: filter 1.1s var(--curva); }
+.obra-grande .lienzo img { max-height: min(48rem, 86vh); }
+.apagada .lienzo::before { opacity: 0; }
+.apagada .lienzo img { filter: brightness(.55); }
+.ficha { position: relative; }
+.ficha h3 { font-size: 2.1rem; }
+.obra-grande h3 { font-size: clamp(2.8rem, 5vw, 4.6rem); }
+.nota { margin: .8rem 0 1.2rem; color: var(--tenue); font-size: .97rem; line-height: 1.5; text-wrap: pretty; }
+.obra-grande .nota { font-size: 1.1rem; max-width: 30rem; }
+dl { font-size: .93rem; line-height: 1.4; border-bottom: 1px solid var(--linea); }
+dl div { display: grid; grid-template-columns: 5rem 1fr; gap: .6rem; padding: .5rem 0; border-top: 1px solid var(--linea); }
+dt { color: var(--tenue); }
+.compra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 1.2rem; margin: 1.1rem 0 .4rem; }
+.precio { font: 600 1.4rem/1 var(--texto); font-variant-numeric: tabular-nums; letter-spacing: -.01em; white-space: nowrap; }
+.precio span { font: 400 .85rem var(--texto); color: var(--tenue); }
+.obra-grande .precio { font-size: 1.8rem; }
+
+/* Compra */
+.comprar { padding: clamp(4.5rem, 9vw, 8rem) var(--margen); background: var(--carmin); color: #fff; }
+.comprar ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.8rem, 4vw, 4.5rem); margin: clamp(2.2rem, 5vw, 4rem) 0; padding: 0; list-style: none; counter-reset: paso; }
+.comprar li { counter-increment: paso; border-top: 1px solid rgb(255 255 255 / .45); padding-top: 1.1rem; }
+.comprar h3 { font-size: 1.8rem; margin-bottom: .6rem; }
+.comprar h3::before { content: counter(paso) '. '; }
+.comprar :focus-visible { outline-color: #fff; }
+.duda { font-size: 1.1rem; }
+
+/* Artista y tatuajes */
+.artista { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(2rem, 7vw, 7rem); align-items: center; padding: clamp(4.5rem, 9vw, 8rem) var(--margen); background: var(--noche); color: var(--hueso); }
+.artista p { max-width: 34rem; margin-top: 1.3rem; font-size: 1.12rem; }
+.artista p a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: 1.6rem; }
+.artista-foto img { width: 100%; max-height: 42rem; object-fit: cover; object-position: 50% 80%; }
+.tatuajes { padding: 0 var(--margen) clamp(4.5rem, 9vw, 8rem); background: var(--noche); color: var(--hueso); }
+.tatuajes .entrada { grid-template-columns: 1fr auto; }
+.tatuajes h2 { grid-column: 1 / -1; }
+.pieles { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; margin: 2.6rem 0 1rem; }
+
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 2.5rem; padding: 2rem var(--margen) 2.4rem; background: var(--noche); color: #bdb7af; font-size: .92rem; border-top: 1px solid rgb(241 238 234 / .2); }
+footer a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: 1.5rem; }
+footer .firma { color: var(--hueso); }
+
+/* Diálogos */
+dialog { border: 0; padding: 0; margin: auto; color: var(--tinta); background: var(--muro-luz); }
+dialog::backdrop { background: rgb(10 8 7 / .82); }
+.cerrar { min-height: 2.75rem; padding: 0 .3rem; text-decoration: underline; text-underline-offset: .25em; font-size: .94rem; }
+dialog form { display: flex; justify-content: flex-end; padding: .4rem 1rem 0; }
+.visor { width: min(72rem, 96vw); max-width: none; max-height: 96dvh; }
+.visor-foto { display: grid; place-items: center; padding: .4rem 1rem 1rem; }
+.visor-foto img { max-height: 76dvh; width: auto; }
+.visor-pie { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .9rem 1.2rem 1.2rem; border-top: 1px solid var(--linea); }
+.visor-pie b { display: block; font: 400 1.6rem/1.1 var(--titulo); }
+.visor-pie span { font-size: .92rem; color: var(--tenue); }
+.pared p { padding: .8rem 1.2rem; font-size: .9rem; color: var(--tenue); }
+/* 1 cm = --cm. El muro mide 300 x 265 cm. */
+.muro { --cm: min(72rem / 300, 96vw / 300, 70dvh / 265); position: relative; width: calc(300 * var(--cm)); height: calc(265 * var(--cm)); margin: auto; overflow: hidden; background: linear-gradient(#0000 calc(100% - 22 * var(--cm)), #a08a72 0), radial-gradient(ellipse at 50% 30%, #fafaf7, #d3d6d2 75%); }
+.colgada { position: absolute; left: 50%; bottom: calc(105 * var(--cm)); width: calc(var(--ancho) * var(--cm)); height: calc(var(--alto) * var(--cm)); max-width: none; object-fit: cover; transform: translateX(-50%); box-shadow: 0 6px 12px -3px rgb(20 16 12 / .5); }
+.sillon { position: absolute; left: 50%; bottom: calc(10 * var(--cm)); width: calc(200 * var(--cm)); transform: translateX(-50%); }
+.canal { width: min(46rem, 94vw); }
+.canal[open] { display: grid; grid-template-columns: 2fr 3fr; }
+.canal form { position: absolute; right: 0; top: 0; }
+.canal > img { width: 100%; height: 100%; max-height: 27rem; object-fit: cover; object-position: 50% 25%; }
+.canal > div { display: flex; flex-direction: column; gap: .9rem; padding: 3.6rem 1.8rem 1.4rem; }
+.canal h2 { font-size: 2.4rem; }
+.canal .enlace { align-self: center; }
+.canal-datos { color: var(--tenue); }
+
+@media (max-width: 1240px) {
+  .sala { grid-template-columns: minmax(0, 1fr); }
+  .obra { grid-template-columns: minmax(0, 6fr) minmax(16rem, 5fr); }
+  .lienzo img { max-height: 36rem; }
+}
+
+@media (max-width: 860px) {
+  .portada { padding-top: 58svh; }
+  .portada-obra { inset: 0 0 auto; width: 100%; height: 68svh; -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); }
+  .portada-texto { padding: 0 0 4.2rem; }
+  .portada-texto p { margin: 1rem 0 1.3rem; font-size: 1.05rem; }
+  .barra { padding-block: .5rem; background: linear-gradient(rgb(0 0 0 / .6), transparent); }
+  .barra a:not(.firma):last-child { display: none; }
+  .entrada, .tatuajes .entrada, .comprar ol, .artista { grid-template-columns: 1fr; }
+  .filtros { grid-template-columns: 1fr 1fr; column-gap: 1rem; }
+  .filtros strong { font-size: 1.2rem; }
+  .filtros button { padding: .8rem 0; }
+  .obra, .obra-grande { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
+  .lienzo img, .obra-grande .lienzo img { max-height: 74svh; }
+  .compra { flex-wrap: nowrap; }
+  .pieles { grid-template-columns: repeat(5, 62vw); margin-inline: calc(-1 * var(--margen)); padding-inline: var(--margen); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: var(--margen); }
+  .pieles img { scroll-snap-align: start; }
+  .tatuajes .boton { justify-self: start; }
+  .canal[open] { grid-template-columns: 1fr; }
+  .canal > img { height: 11rem; }
+  .canal form { background: var(--muro-luz); padding: 0 .6rem; }
+  .canal > div { padding: 1.3rem 1.2rem .8rem; }
+}
+@media (max-width: 480px) {
+  .barra div { gap: .9rem; }
+  .barra a { font-size: .88rem; }
+  .barra .firma { font-size: 1.12rem; }
+  .boton { padding-inline: 1.2rem; }
+  .visor-pie .boton { padding-inline: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before { animation: none !important; transition: none !important; }
+}
