@@ -19,6 +19,6 @@ Con `utm_source=facebook` o `instagram`, el mensaje del comprador indica de dón
 
 ## Por confirmar
 
-- [ ] El (55) 4091 6667 recibe WhatsApp.
+- [x] El (55) 4091 6667 recibe WhatsApp (confirmado por Felipe).
 - [ ] Obras ya vendidas, si las hay.
 - [ ] Formas de pago, envío y enmarcado.

@@ -11,7 +11,7 @@ const rangoDe = (obra) => rangos.find((r) => monto(obra) <= r.hasta);
 const wa = (texto) => `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(texto)}`;
 
 export const mensajeCompra = (o) =>
-  `Hola, Lukas. Quiero comprar «${o.titulo}» (${o.tecnica.toLowerCase()}, ${o.dimensiones}, ${o.precio}). ¿Sigue disponible?`;
+  `Hola, Lukas. Quiero comprar «${o.titulo}» (${o.tecnica.replace("Óleo", "óleo")}, ${o.dimensiones}, ${o.precio}). ¿Sigue disponible?`;
 
 // La ficha no indica qué lado es el alto: se asigna el lado mayor según la fotografía.
 function escala(obra) {
