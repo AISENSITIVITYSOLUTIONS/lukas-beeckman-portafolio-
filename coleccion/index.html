@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lukas Beeckman | Pintura original en venta</title>
+    <meta name="description" content="{{TOTAL}} pinturas originales al óleo de Lukas Beeckman, de {{MIN}} a {{MAX}} MXN. Consulta la ficha técnica de cada obra y cómprala directamente con el artista." />
+    <link rel="canonical" href="https://lukas-beeckman.nni.ai/coleccion/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:url" content="https://lukas-beeckman.nni.ai/coleccion/" />
+    <meta property="og:title" content="Hay miradas que se quedan a vivir contigo" />
+    <meta property="og:description" content="{{TOTAL}} pinturas originales de Lukas Beeckman, de {{MIN}} a {{MAX}} MXN." />
+    <meta property="og:image" content="https://lukas-beeckman.nni.ai/coleccion/compartir.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0f0d0c" />
+    <link rel="icon" href="/coleccion/icono.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/coleccion/obras/ophelia.webp" fetchpriority="high" />
+    <link rel="stylesheet" href="./estilo.css" />
+    <script type="application/ld+json">{{JSONLD}}</script>
+  </head>
+  <body>
+    <header class="portada">
+      <nav class="barra" aria-label="Principal">
+        <a class="firma" href="#inicio">Lukas Beeckman</a>
+        <div>
+          <a href="#coleccion">Obras</a>
+          <a href="#comprar">Cómo comprar</a>
+          <a href="#tatuajes">Tatuajes</a>
+        </div>
+      </nav>
+      <div class="portada-obra">
+        <img src="/coleccion/obras/ophelia.webp" width="1600" height="1901" alt="Ophelia, óleo sobre tela de Lukas Beeckman: un rostro pálido entre flores" fetchpriority="high" />
+      </div>
+      <div class="portada-texto" id="inicio">
+        <h1>Hay miradas que se quedan a vivir <em>contigo</em></h1>
+        <p>{{TOTAL}} pinturas originales de Lukas Beeckman, de {{MIN}} a {{MAX}} MXN.</p>
+        <a class="boton" href="#coleccion">Ver las obras</a>
+      </div>
+      <a class="pie-obra" href="#ophelia"><i>Ophelia</i>, óleo sobre tela, 2024</a>
+    </header>
+
+    <main>
+      <section class="coleccion" id="coleccion" aria-labelledby="t-coleccion">
+        <div class="entrada">
+          <h2 id="t-coleccion">Elige la que no puedas dejar de ver</h2>
+          <p>Cada obra es una pintura hecha a mano, no una reproducción. Aquí están su ficha técnica y su precio. La compra se trata directamente con el artista.</p>
+        </div>
+        <div class="filtros" role="group" aria-label="Filtrar por precio" hidden>{{FILTROS}}</div>
+        <p class="solo-lector" aria-live="polite" data-aviso></p>
+        <div class="sala">{{OBRAS}}
+        </div>
+      </section>
+
+      <section class="comprar" id="comprar" aria-labelledby="t-comprar">
+        <h2 id="t-comprar">Del taller a tu pared</h2>
+        <ol>
+          <li><h3>Elige tu obra</h3><p>Oprime «Quiero Comprar» junto a la ficha. El mensaje ya lleva el título, las medidas y el precio.</p></li>
+          <li><h3>Habla con Lukas</h3><p>Él confirma la disponibilidad y resuelve tus dudas. Pídele más fotografías de la pieza si quieres verla de cerca.</p></li>
+          <li><h3>Acuerda la entrega</h3><p>El pago, el envío y el enmarcado se definen directamente con él antes de cerrar la compra.</p></li>
+        </ol>
+        <p class="duda">¿No sabes cuál va con tu espacio? <a href="{{WA_GENERAL}}" target="_blank" rel="noopener">Pide ayuda a Lukas para elegir</a></p>
+      </section>
+
+      <section class="artista" aria-labelledby="t-artista">
+        <div class="artista-foto"><img src="/coleccion/cuaderno.webp" width="900" height="1200" alt="Cuaderno de dibujo de Lukas Beeckman junto a una mano que lleva tatuado el mismo cráneo del boceto" loading="lazy" /></div>
+        <div>
+          <h2 id="t-artista">Lukas Beeckman</h2>
+          <p>Pinta rostros, cuerpos y escenas íntimas. Trabaja al óleo sobre tela, madera, papel, cartón y hasta botellas de vidrio. Esta colección reúne obra de 2021 a 2026.</p>
+          <p>También dibuja sobre la piel. El cráneo de esta fotografía está en su cuaderno y en la mano de quien lo lleva tatuado.</p>
+          <p><a href="{{INSTAGRAM}}" target="_blank" rel="noopener">Instagram @rayitaz</a><a href="/">Portafolio completo</a></p>
+        </div>
+      </section>
+
+      <section class="tatuajes" id="tatuajes" aria-labelledby="t-tatuajes">
+        <div class="entrada">
+          <h2 id="t-tatuajes">La misma mirada, sobre la piel</h2>
+          <p>Lukas también tatúa. Cuéntale tu idea y la zona, y acuerda con él la cita y el precio.</p>
+          <a class="boton boton-claro" href="{{WA_TATUAJE}}" target="_blank" rel="noopener">Quiero un tatuaje</a>
+        </div>
+        <div class="pieles">
+          <img src="/tatuajes/mini/22.jpg" width="900" height="1200" alt="Tatuaje en el brazo: retrato de una mujer con velo" loading="lazy" />
+          <img src="/tatuajes/mini/03.jpg" width="900" height="1200" alt="Tatuaje en el antebrazo: figura con corona" loading="lazy" />
+          <img src="/tatuajes/mini/13.jpg" width="900" height="1200" alt="Tatuaje en el antebrazo: rostro tras un vitral gótico" loading="lazy" />
+          <img src="/tatuajes/mini/19.jpg" width="900" height="1200" alt="Tatuaje en el antebrazo: dos figuras de pie" loading="lazy" />
+          <img src="/tatuajes/mini/11.jpg" width="900" height="1200" alt="Tatuaje en el antebrazo: perfil de mujer con sombrero" loading="lazy" />
+        </div>
+        <a class="enlace" href="/#tatuajes">Ver todos los tatuajes</a>
+      </section>
+    </main>
+
+    <footer>
+      <p class="firma">Lukas Beeckman</p>
+      <p><a href="mailto:{{CORREO}}">{{CORREO}}</a><a href="{{INSTAGRAM}}" target="_blank" rel="noopener">@rayitaz</a><a href="https://www.nni.ai/privacidad">Aviso de privacidad</a></p>
+      <p>© {{ANIO}} Lukas Beeckman. Presentado por AI Sensitivity Solutions.</p>
+    </footer>
+
+    <dialog class="visor" id="visor" aria-label="Obra ampliada">
+      <form method="dialog"><button class="cerrar">Cerrar</button></form>
+      <div class="visor-foto"><img alt="" /></div>
+      <div class="pared" hidden>
+        <div class="muro"><img class="colgada" alt="" />
+          <svg class="sillon" viewBox="0 0 200 82" aria-hidden="true"><path d="M22 8q0-8 8-8h140q8 0 8 8v42H22z" fill="#6d6a63"/><path d="M0 34q0-10 11-10t11 10v14h156V34q0-10 11-10t11 10v36q0 4-4 4H4q-4 0-4-4z" fill="#5b5852"/><path d="M24 42h75v14H24zm77 0h75v14h-75z" fill="#77736b"/><path d="M10 74h5l-2 8h-3zm175 0h5v8h-3z" fill="#2a2320"/></svg>
+        </div>
+        <p>Escala aproximada junto a un sillón de 2 metros.</p>
+      </div>
+      <div class="visor-pie"><p><b></b><span></span></p><a class="boton" data-comprar-visor href="#">Quiero Comprar</a></div>
+    </dialog>
+
+    <dialog class="canal" id="canal" aria-labelledby="t-canal">
+      <form method="dialog"><button class="cerrar">Cerrar</button></form>
+      <img alt="" />
+      <div>
+        <h2 id="t-canal"></h2>
+        <p class="canal-datos"></p>
+        <p>Escríbele a Lukas para confirmar que sigue disponible. El mensaje ya está redactado.</p>
+        <a class="boton" data-wa target="_blank" rel="noopener">Continuar en WhatsApp</a>
+        <a class="enlace" data-correo>Prefiero escribir por correo</a>
+      </div>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
