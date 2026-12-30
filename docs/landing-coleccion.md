@@ -34,3 +34,11 @@ Con `utm_source=facebook` o `instagram`, el mensaje del comprador indica de dón
 4. Envía la obra cuando vea el pago acreditado en su cuenta, no solo con una captura de pantalla.
 
 DiDi Entrega Business admite hasta 40 x 30 x 45 cm, 10 kg y $2,000 MXN de valor: ninguna obra entra en ese límite de valor.
+
+## Medición
+
+Google Analytics 4, propiedad «Lukas Beeckman» (`G-G761CCJJPB`), en el portafolio y en `/coleccion/`. El código está en `src/medicion.js` y solo corre en lukas-beeckman.nni.ai.
+
+- `quiero_comprar`: botón «Quiero Comprar», con el nombre de la obra.
+- `contacto_whatsapp`, `contacto_correo`, `contacto_telefono`: salida hacia Lukas, con la obra o `general`.
+- El código postal no se envía a Google. Por eso la medición automática de clics salientes está apagada en la propiedad.
