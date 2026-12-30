@@ -18,7 +18,7 @@ const mensaje = (obra) => obra.dataset.mensaje
 function prepararEnlaces(obra) {
   $('.cp-nota').textContent = cpListo()
     ? `El mensaje pide a Lukas el costo de envío al ${cp.value}.`
-    : 'Escríbelo y Lukas te responde con el costo de envío, que se suma al precio de la obra.';
+    : 'Escríbelo y Lukas te responde con el costo de envío y un enlace para pagar el total con Mercado Pago o PayPal.';
   $('[data-wa]').href = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(mensaje(obra))}`;
   $('[data-correo]').href = `mailto:${contacto.correo}?subject=${encodeURIComponent(`Quiero comprar «${obra.dataset.titulo}»`)}&body=${encodeURIComponent(mensaje(obra))}`;
 }
