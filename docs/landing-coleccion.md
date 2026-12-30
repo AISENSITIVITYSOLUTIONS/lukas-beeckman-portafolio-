@@ -21,4 +21,16 @@ Con `utm_source=facebook` o `instagram`, el mensaje del comprador indica de dón
 
 - [x] El (55) 4091 6667 recibe WhatsApp (confirmado por Felipe).
 - [ ] Obras ya vendidas, si las hay.
-- [ ] Formas de pago, envío y enmarcado.
+- [ ] Enmarcado.
+- [ ] Cuentas de Mercado Pago y PayPal que reciben el dinero.
+
+## Cobro por enlace
+
+1. Lukas confirma que la obra sigue disponible y cotiza el envío con el código postal.
+2. Suma obra y envío. Ejemplo: Ushanka $9,600 + envío $180 = $9,780.
+3. Manda por WhatsApp uno de estos enlaces:
+   - Mercado Pago: un link de pago por el total, creado en la app.
+   - PayPal: `https://paypal.me/USUARIO/9780MXN`, con su usuario y el total.
+4. Envía la obra cuando vea el pago acreditado en su cuenta, no solo con una captura de pantalla.
+
+DiDi Entrega Business admite hasta 40 x 30 x 45 cm, 10 kg y $2,000 MXN de valor: ninguna obra entra en ese límite de valor.
