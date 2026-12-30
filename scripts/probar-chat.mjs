@@ -15,6 +15,7 @@ const casos = [
   ['¿lo envían por correo?', 'envio'],
   ['en cuánto tiempo me llega', 'envio', /tiempo de entrega/],
   ['me da miedo que llegue rota', 'dano', /por escrito/],
+  ['¿Entrega certificado?', 'autenticidad', /por él\.$/],
   ['¿está firmada?', 'firma'],
   ['¿aceptan cambios?', 'devolucion'],
   ['qué impresionante trabajo', 'sin_respuesta'],
