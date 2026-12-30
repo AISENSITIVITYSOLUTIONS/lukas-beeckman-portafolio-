@@ -1,4 +1,17 @@
 {
+  "functions": {
+    "source": "functions",
+    "predeploy": [
+      "cp src/data/artworks.js functions/catalogo.js",
+      "npm --prefix functions test"
+    ],
+    "ignore": [
+      "node_modules",
+      "test",
+      ".git",
+      "*.log"
+    ]
+  },
   "hosting": {
     "public": "dist",
     "ignore": [
@@ -7,6 +20,13 @@
       "**/node_modules/**"
     ],
     "rewrites": [
+      {
+        "source": "/pagos/**",
+        "function": {
+          "functionId": "pagos",
+          "region": "us-central1"
+        }
+      },
       {
         "source": "**",
         "destination": "/index.html"

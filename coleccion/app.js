@@ -72,7 +72,41 @@ obras.forEach((obra) => {
   }
 });
 
-[visor, canal].forEach((d) => d.addEventListener('click', (e) => e.target === d && d.close()));
+// Enlace de cobro que Lukas envía al confirmar: ?pagar=ushanka&envio=180
+const pagar = $('#pagar');
+const pedido = new URLSearchParams(location.search);
+const porPagar = obras.find((o) => o.id === pedido.get('pagar'));
+const envio = Number(pedido.get('envio') || 0);
+if (porPagar && Number.isInteger(envio) && envio >= 0) {
+  const precio = Number(porPagar.dataset.precio.replace(/\D/g, ''));
+  const pesos = (n) => `$${n.toLocaleString('es-MX')} MXN`;
+  $('img', pagar).src = $('.lienzo img', porPagar).src;
+  $('#t-pagar').textContent = porPagar.dataset.titulo;
+  [pesos(precio), pedido.has('envio') ? pesos(envio) : 'Por acordar', pesos(precio + envio)]
+    .forEach((texto, i) => { $$('.total dd', pagar)[i].textContent = texto; });
+  const botones = $$('[data-medio]', pagar);
+  botones.forEach((boton) => boton.addEventListener('click', async () => {
+    const aviso = $('.pago-aviso', pagar);
+    botones.forEach((b) => { b.disabled = true; });
+    aviso.textContent = 'Abriendo el pago seguro…';
+    try {
+      const r = await fetch('/pagos/crear', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ obra: porPagar.id, envio, medio: boton.dataset.medio }),
+      });
+      const datos = await r.json();
+      if (!r.ok) throw new Error(datos.error);
+      location.assign(datos.url);
+    } catch {
+      aviso.textContent = 'No se pudo abrir el pago. Intenta de nuevo o escríbele a Lukas por WhatsApp.';
+      botones.forEach((b) => { b.disabled = false; });
+    }
+  }));
+  pagar.showModal();
+}
+
+[visor, canal, pagar].forEach((d) => d.addEventListener('click', (e) => e.target === d && d.close()));
 
 const filtros = $('.filtros');
 filtros.hidden = false;

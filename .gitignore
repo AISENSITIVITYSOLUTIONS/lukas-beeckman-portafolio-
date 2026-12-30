@@ -4,3 +4,6 @@ node_modules/
 .firebase/
 firebase-debug.log
 dist/
+
+functions/catalogo.js
+functions/node_modules

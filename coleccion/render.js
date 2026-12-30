@@ -105,6 +105,7 @@ export function renderColeccion(html) {
     MAX: pesos(Math.max(...precios)),
     WA_TATUAJE: wa('Hola, Lukas. Vi tus tatuajes y quiero agendar uno contigo.'),
     WA_GENERAL: wa('Hola, Lukas. Vi tu colección y me gustaría que me ayudes a elegir una obra.'),
+    WHATSAPP: contacto.whatsapp,
     CORREO: contacto.correo,
     INSTAGRAM: contacto.instagram,
     ANIO: new Date().getFullYear(),

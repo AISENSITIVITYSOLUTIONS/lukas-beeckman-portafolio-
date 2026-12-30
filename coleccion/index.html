@@ -121,6 +121,18 @@
         <a class="enlace" data-correo>Prefiero escribir por correo</a>
       </div>
     </dialog>
+
+    <dialog class="canal" id="pagar" aria-labelledby="t-pagar">
+      <form method="dialog"><button class="cerrar">Cerrar</button></form>
+      <img alt="" />
+      <div>
+        <h2 id="t-pagar"></h2>
+        <dl class="total"><div><dt>Obra</dt><dd></dd></div><div><dt>Envío</dt><dd></dd></div><div><dt>Total</dt><dd></dd></div></dl>
+        <button class="boton" type="button" data-medio="mercadopago">Pagar con Mercado Pago</button>
+        <button class="boton boton-paypal" type="button" data-medio="paypal">Pagar con PayPal</button>
+        <p class="pago-aviso" role="alert"></p>
+      </div>
+    </dialog>
     <script type="module" src="./app.js"></script>
   </body>
 </html>

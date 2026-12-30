@@ -12,6 +12,6 @@ export default defineConfig({
     },
   ],
   build: {
-    rolldownOptions: { input: ['index.html', 'coleccion/index.html'] },
+    rolldownOptions: { input: ['index.html', 'coleccion/index.html', 'coleccion/gracias/index.html'] },
   },
 });

@@ -134,6 +134,16 @@ dialog form { display: flex; justify-content: flex-end; padding: .4rem 1rem 0; }
 .canal h2 { font-size: 2.4rem; }
 .canal .enlace { align-self: center; }
 .canal-datos { color: var(--tenue); }
+.total div:last-child { font-weight: 600; font-size: 1.1rem; }
+.total dd { text-align: right; }
+.boton-paypal { background: var(--tinta); }
+.boton-paypal:hover { background: #000; }
+.boton:disabled { opacity: .6; cursor: wait; }
+.pago-aviso { min-height: 3em; font-size: .92rem; }
+.gracias { display: grid; align-content: center; gap: 1.4rem; min-height: 100svh; padding: var(--margen); color: var(--hueso); }
+.gracias h1 { max-width: 14ch; font-size: clamp(2.8rem, 6vw, 5.4rem); }
+.gracias p { max-width: 34rem; font-size: 1.1rem; }
+.gracias .boton { justify-self: start; }
 .cp span { display: block; font-weight: 600; margin-bottom: .35rem; }
 .cp input { width: 100%; min-height: 3rem; padding: 0 .9rem; font: inherit; font-size: 1.1rem; letter-spacing: .06em; color: var(--tinta); background: #fff; border: 1px solid #77736b; border-radius: 0; }
 .cp input::placeholder { color: #6b675f; letter-spacing: 0; }
