@@ -65,7 +65,7 @@ const temas = [
     texto: 'Lukas te manda un enlace por el total, obra más envío, para pagar con Mercado Pago o PayPal. Primero confirma contigo que la obra sigue disponible.'
       + (/transferencia|deposito|efectivo|meses|msi|apart/.test(c.t) ? ' Otras formas de pago, los meses sin intereses o un apartado tendrías que acordarlos con él.' : ''),
   })],
-  ['envio', /envi(o|os|a|an|ar|as|en|arlo|arla)\b|entrega|paqueteria|didi|codigo postal|\bcp\b|\blleg[aou]|domicilio|tarda|recog/, (c) => {
+  ['envio', /envi(o|os|a|an|ar|as|en|arlo|arla)\b|entrega(?!n? (un |el |la )?(certificad|factura))|paqueteria|didi|codigo postal|\bcp\b|\blleg[aou]|domicilio|tarda|recog/, (c) => {
     const cp = (c.t.match(/\b\d{5}\b/) || [])[0];
     const extra = /extranjero|internacional|otro pais|estados unidos|\busa\b|europa|espana|canada/.test(c.t)
       ? ' Los envíos fuera de México tendría que confirmártelos él.'
