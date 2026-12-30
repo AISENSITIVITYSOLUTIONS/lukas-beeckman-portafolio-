@@ -17,6 +17,16 @@ Con `utm_source=facebook` o `instagram`, el mensaje del comprador indica de dón
 | Página AI Sensitivity Solutions | `https://lukas-beeckman.nni.ai/coleccion/?utm_source=facebook&utm_medium=pagina` |
 | Una obra concreta | añadir `#motel`, `#ushanka`, etc. al final |
 
+## Chat de dudas
+
+El botón «¿Dudas? Pregunta aquí» abre un asistente automático que responde sobre precios, medidas, envío, pagos, originales y tatuajes, y sugiere obras por presupuesto o tamaño.
+
+- Funciona con reglas escritas en `coleccion/respuestas.js`. No es IA generativa: no necesita servidor, plan Blaze ni claves, y no cuesta por mensaje.
+- Los precios y fichas salen de `src/data/artworks.js`.
+- Lo que no está confirmado (devoluciones, factura, certificado, encargos, visitas) lo dice y ofrece escribir a Lukas por correo o WhatsApp.
+- No guarda las conversaciones. Si la página tiene Google Analytics, envía `chat_abrir`, `chat_pregunta` (con el tema, nunca el texto), `chat_comprar` y `chat_lukas`.
+- Al confirmar un dato nuevo, cambiar el texto en `temas` y correr `node scripts/probar-chat.mjs`.
+
 ## Por confirmar
 
 - [x] El (55) 4091 6667 recibe WhatsApp (confirmado por Felipe).

@@ -121,6 +121,14 @@
         <a class="enlace" data-correo>Prefiero escribir por correo</a>
       </div>
     </dialog>
+
+    <button class="chat-abrir" type="button" hidden>¿Dudas? Pregunta aquí</button>
+    <section class="chat" id="chat" role="dialog" aria-labelledby="t-chat" hidden>
+      <header><h2 id="t-chat">Dudas sobre las obras</h2><button class="cerrar chat-cerrar" type="button">Cerrar</button></header>
+      <div class="chat-lista" role="log" aria-live="polite" tabindex="0" aria-label="Conversación"></div>
+      <form class="chat-forma"><input type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Escribe tu pregunta" aria-label="Escribe tu pregunta" /><button class="boton">Enviar</button></form>
+    </section>
     <script type="module" src="./app.js"></script>
+    <script type="module" src="./chat.js"></script>
   </body>
 </html>

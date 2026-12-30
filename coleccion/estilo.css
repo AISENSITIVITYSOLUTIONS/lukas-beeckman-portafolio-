@@ -106,7 +106,7 @@ dt { color: var(--tenue); }
 .tatuajes h2 { grid-column: 1 / -1; }
 .pieles { display: grid; grid-template-columns: repeat(5, 1fr); gap: .6rem; margin: 2.6rem 0 1rem; }
 
-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 2.5rem; padding: 2rem var(--margen) 2.4rem; background: var(--noche); color: #bdb7af; font-size: .92rem; border-top: 1px solid rgb(241 238 234 / .2); }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .6rem 2.5rem; padding: 2rem var(--margen) 5.5rem; background: var(--noche); color: #bdb7af; font-size: .92rem; border-top: 1px solid rgb(241 238 234 / .2); }
 footer a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-right: 1.5rem; }
 footer .firma { color: var(--hueso); }
 
@@ -139,6 +139,33 @@ dialog form { display: flex; justify-content: flex-end; padding: .4rem 1rem 0; }
 .cp input::placeholder { color: #6b675f; letter-spacing: 0; }
 .cp-nota { font-size: .92rem; line-height: 1.45; color: var(--tenue); min-height: 4.1em; margin-top: -.3rem; }
 
+/* Chat */
+.chat-abrir { position: fixed; z-index: 5; right: 1rem; bottom: 1rem; min-height: 3rem; padding: .6rem 1.2rem; background: var(--noche); color: var(--hueso); font-weight: 600; border: 1px solid rgb(241 238 234 / .45); box-shadow: 0 8px 22px -8px rgb(0 0 0 / .6); }
+.chat-abrir:hover { background: #2b2623; }
+.chat-abrir:focus-visible { outline-color: var(--hueso); box-shadow: 0 0 0 7px var(--carmin); }
+.chat { position: fixed; z-index: 6; right: 1rem; bottom: 1rem; display: flex; flex-direction: column; width: min(25rem, calc(100vw - 2rem)); height: min(38rem, calc(100dvh - 2rem)); background: var(--muro-luz); box-shadow: 0 24px 60px -16px rgb(0 0 0 / .65); }
+.chat header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .5rem .8rem .5rem 1.1rem; background: var(--noche); color: var(--hueso); }
+.chat header :focus-visible { outline-color: var(--hueso); }
+.chat h2 { font-size: 1.4rem; }
+.chat-lista { position: relative; flex: 1; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 1rem; padding: 1.1rem; font-size: .97rem; line-height: 1.5; }
+.chat-lista:focus-visible { outline-offset: -3px; }
+.chat-yo { align-self: flex-end; max-width: 85%; padding: .55rem .9rem; background: var(--carmin); color: #fff; overflow-wrap: anywhere; }
+.chat-bot { display: grid; gap: .7rem; }
+.chat-obra { display: grid; grid-template-columns: 4.6rem 1fr; gap: .8rem; background: #fff; }
+.chat-obra img { width: 100%; height: 100%; min-height: 5.6rem; max-height: 7rem; object-fit: cover; }
+.chat-obra > div { padding: .5rem .6rem .1rem 0; }
+.chat-obra b { display: block; font: 400 1.2rem/1.2 var(--titulo); }
+.chat-obra span { font-size: .86rem; color: var(--tenue); }
+.chat-obra p, .chat-lukas { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+.chat-obra p > *, .chat-lukas a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .92rem; font-weight: 600; color: var(--carmin); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
+.chat-opciones { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chat-opciones button { min-height: 2.75rem; padding: .4rem .8rem; text-align: left; font-size: .92rem; border: 1px solid #77736b; }
+.chat-opciones button:hover { background: #fff; border-color: var(--carmin); }
+.chat-forma { display: flex; border-top: 1px solid var(--linea); }
+.chat-forma input { flex: 1; min-width: 0; min-height: 3.3rem; padding: 0 1.1rem; font: inherit; color: var(--tinta); background: #fff; border: 0; border-radius: 0; }
+.chat-forma input::placeholder { color: #6b675f; }
+.chat-forma input:focus-visible { outline-offset: -2px; }
+
 @media (max-width: 1240px) {
   .sala { grid-template-columns: minmax(0, 1fr); }
   .obra { grid-template-columns: minmax(0, 6fr) minmax(16rem, 5fr); }
@@ -168,6 +195,7 @@ dialog form { display: flex; justify-content: flex-end; padding: .4rem 1rem 0; }
   .canal > div { padding: 1.3rem 1.2rem .8rem; }
 }
 @media (max-width: 480px) {
+  .chat { inset: 0; width: auto; height: 100dvh; }
   .barra div { gap: .9rem; }
   .barra a { font-size: .88rem; }
   .barra .firma { font-size: 1.12rem; }
