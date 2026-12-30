@@ -57,9 +57,9 @@
       <section class="comprar" id="comprar" aria-labelledby="t-comprar">
         <h2 id="t-comprar">Del taller a tu pared</h2>
         <ol>
-          <li><h3>Elige tu obra</h3><p>Oprime «Quiero Comprar» junto a la ficha. El mensaje ya lleva el título, las medidas y el precio.</p></li>
+          <li><h3>Elige tu obra</h3><p>Oprime «Quiero Comprar» junto a la ficha y escribe tu código postal. El mensaje ya lleva la obra, sus medidas y su precio.</p></li>
           <li><h3>Habla con Lukas</h3><p>Él confirma la disponibilidad y resuelve tus dudas. Pídele más fotografías de la pieza si quieres verla de cerca.</p></li>
-          <li><h3>Acuerda la entrega</h3><p>El pago, el envío y el enmarcado se definen directamente con él antes de cerrar la compra.</p></li>
+          <li><h3>Acuerda la entrega</h3><p>Con tu código postal, Lukas cotiza el envío y te da el total antes de que pagues. El enmarcado también se acuerda con él.</p></li>
         </ol>
         <p class="duda">¿No sabes cuál va con tu espacio? <a href="{{WA_GENERAL}}" target="_blank" rel="noopener">Pide ayuda a Lukas para elegir</a></p>
       </section>
@@ -115,7 +115,8 @@
       <div>
         <h2 id="t-canal"></h2>
         <p class="canal-datos"></p>
-        <p>Escríbele a Lukas para confirmar que sigue disponible. El mensaje ya está redactado.</p>
+        <label class="cp"><span>Código postal de entrega</span><input type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="5 dígitos" aria-describedby="cp-nota" /></label>
+        <p id="cp-nota" class="cp-nota" aria-live="polite"></p>
         <a class="boton" data-wa target="_blank" rel="noopener">Continuar en WhatsApp</a>
         <a class="enlace" data-correo>Prefiero escribir por correo</a>
       </div>

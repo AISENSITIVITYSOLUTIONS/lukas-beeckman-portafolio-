@@ -9,7 +9,19 @@ const canal = $('#canal');
 // Origen de la visita: se añade al mensaje para saber de dónde llega cada comprador.
 const fuentes = { facebook: 'Facebook', instagram: 'Instagram' };
 const fuente = fuentes[new URLSearchParams(location.search).get('utm_source')];
-const mensaje = (obra) => obra.dataset.mensaje + (fuente ? ` Vi la obra en ${fuente}.` : '');
+const cp = $('.cp input');
+const cpListo = () => /^\d{5}$/.test(cp.value);
+const mensaje = (obra) => obra.dataset.mensaje
+  + (cpListo() ? ` ¿Cuánto cuesta el envío al código postal ${cp.value}, por DiDi Entrega o paquetería?` : '')
+  + (fuente ? ` Vi la obra en ${fuente}.` : '');
+
+function prepararEnlaces(obra) {
+  $('.cp-nota').textContent = cpListo()
+    ? `El mensaje pide a Lukas el costo de envío al ${cp.value}.`
+    : 'Escríbelo y Lukas te responde con el costo de envío, que se suma al precio de la obra..';
+  $('[data-wa]').href = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(mensaje(obra))}`;
+  $('[data-correo]').href = `mailto:${contacto.correo}?subject=${encodeURIComponent(`Quiero comprar «${obra.dataset.titulo}»`)}&body=${encodeURIComponent(mensaje(obra))}`;
+}
 
 function abrirCompra(obra) {
   const foto = $('.lienzo img', obra);
@@ -17,8 +29,11 @@ function abrirCompra(obra) {
   $('img', canal).src = foto.src;
   $('#t-canal').textContent = obra.dataset.titulo;
   $('.canal-datos').textContent = `${obra.dataset.dim} · ${obra.dataset.precio}`;
-  $('[data-wa]').href = `https://wa.me/${contacto.whatsapp}?text=${encodeURIComponent(mensaje(obra))}`;
-  $('[data-correo]').href = `mailto:${contacto.correo}?subject=${encodeURIComponent(`Quiero comprar «${obra.dataset.titulo}»`)}&body=${encodeURIComponent(mensaje(obra))}`;
+  cp.oninput = () => {
+    cp.value = cp.value.replace(/\D/g, '');
+    prepararEnlaces(obra);
+  };
+  prepararEnlaces(obra);
   canal.showModal();
 }
 

@@ -129,11 +129,15 @@ dialog form { display: flex; justify-content: flex-end; padding: .4rem 1rem 0; }
 .canal { width: min(46rem, 94vw); }
 .canal[open] { display: grid; grid-template-columns: 2fr 3fr; }
 .canal form { position: absolute; right: 0; top: 0; }
-.canal > img { width: 100%; height: 100%; max-height: 27rem; object-fit: cover; object-position: 50% 25%; }
+.canal > img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 50% 25%; }
 .canal > div { display: flex; flex-direction: column; gap: .9rem; padding: 3.6rem 1.8rem 1.4rem; }
 .canal h2 { font-size: 2.4rem; }
 .canal .enlace { align-self: center; }
 .canal-datos { color: var(--tenue); }
+.cp span { display: block; font-weight: 600; margin-bottom: .35rem; }
+.cp input { width: 100%; min-height: 3rem; padding: 0 .9rem; font: inherit; font-size: 1.1rem; letter-spacing: .06em; color: var(--tinta); background: #fff; border: 1px solid #77736b; border-radius: 0; }
+.cp input::placeholder { color: #6b675f; letter-spacing: 0; }
+.cp-nota { font-size: .92rem; line-height: 1.45; color: var(--tenue); min-height: 4.1em; margin-top: -.3rem; }
 
 @media (max-width: 1240px) {
   .sala { grid-template-columns: minmax(0, 1fr); }
