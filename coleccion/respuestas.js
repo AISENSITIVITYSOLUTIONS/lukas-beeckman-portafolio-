@@ -43,13 +43,17 @@ const temas = [
   ['encargo', /encargo|encargar|comision|personalizad|a la medida|pinta(s|r|n)? (un |mi |a mi )|retrato de mi/, (c) => ({
     texto: 'Aquí se venden obras ya terminadas. Si quieres un encargo, pregúntale a Lukas si lo toma y en qué condiciones.', ...lukas(c.original),
   })],
-  ['devolucion', /devol|reembols|cambio|garantia|danad|\brot[ao]\b|asegurad|seguro de/, (c) => ({
-    texto: 'No tengo confirmadas las condiciones de devolución ni de seguro del envío. Acuérdalas por escrito con Lukas antes de pagar.', ...lukas(c.original),
+  ['dano', /danad|\brot[ao]\b|maltratad|garantia|asegurad|seguro de/, (c) => ({
+    texto: 'No tengo confirmado qué cubre el envío si la obra llega dañada. Acuérdalo por escrito con Lukas antes de pagar.', ...lukas(c.original),
   })],
-  ['factura', /factura|cfdi|rfc/, (c) => ({ texto: 'No tengo confirmado si se emite factura. Pregúntalo a Lukas antes de pagar.', ...lukas(c.original) })],
-  ['autenticidad', /certificad|firmad|firma\b/, (c) => ({
-    texto: 'Cada obra es una pintura original hecha a mano por Lukas. Si necesitas certificado o ver la firma, él te lo confirma.', ...lukas(c.original),
+  ['devolucion', /devol|devuel|reembols|\bcambi(o|os|ar|arla)\b/, () => ({
+    texto: 'No se aceptan devoluciones. Antes de pagar, revisa las medidas y pídele a Lukas más fotografías si quieres ver la obra de cerca.',
   })],
+  ['factura', /factura|cfdi|\brfc\b/, () => ({ texto: 'Sí, Lukas puede darte factura. Pídesela al acordar la compra, antes de pagar.' })],
+  ['autenticidad', /certificad/, () => ({
+    texto: 'Sí, Lukas puede entregarte un certificado con la obra. Pídeselo al acordar la compra. Cada pieza es una pintura original hecha a mano por él.',
+  })],
+  ['firma', /firmad|\bfirma\b/, (c) => ({ texto: 'No tengo confirmado si esta obra está firmada. Lukas puede mostrártelo en una fotografía.', ...lukas(c.original) })],
   ['original', /original|reproduc|impres(ion|iones|a|as|o)\b|copia|print|hecha? a mano|autentic/, () => ({
     texto: 'Sí, son originales. Cada obra es una pintura hecha a mano por Lukas, no una reproducción.',
   })],

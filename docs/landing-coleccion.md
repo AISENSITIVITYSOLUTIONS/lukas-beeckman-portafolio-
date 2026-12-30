@@ -23,8 +23,9 @@ El botón «¿Dudas? Pregunta aquí» abre un asistente automático que responde
 
 - Funciona con reglas escritas en `coleccion/respuestas.js`. No es IA generativa: no necesita servidor, plan Blaze ni claves, y no cuesta por mensaje.
 - Los precios y fichas salen de `src/data/artworks.js`.
-- Lo que no está confirmado (devoluciones, factura, certificado, encargos, visitas) lo dice y ofrece escribir a Lukas por correo o WhatsApp.
+- Lo que no está confirmado (daños en el envío, firma, encargos, visitas) lo dice y ofrece escribir a Lukas por correo o WhatsApp.
 - No guarda las conversaciones. Si la página tiene Google Analytics, envía `chat_abrir`, `chat_pregunta` (con el tema, nunca el texto), `chat_comprar` y `chat_lukas`.
+- Confirmado por Felipe el 2026-12-30: Lukas puede dar factura y certificado; no acepta devoluciones.
 - Al confirmar un dato nuevo, cambiar el texto en `temas` y correr `node scripts/probar-chat.mjs`.
 
 ## Por confirmar
